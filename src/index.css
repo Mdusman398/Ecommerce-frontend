@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --color-primary: #000000;
+  --color-secondary: #7E7E7E;
+}
+
+@layer base {
+  body {
+    @apply text-black bg-white antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center transition-all duration-200 font-bold disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-primary {
+    @apply bg-black text-white px-8 py-3 rounded-full hover:bg-slate-800 active:scale-95;
+  }
+
+  .btn-outline {
+    @apply border border-slate-200 text-black px-8 py-3 rounded-full hover:border-black active:scale-95;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 border border-slate-300 rounded-sm focus:border-black outline-none transition-all placeholder:text-slate-500 font-medium;
+  }
+}
+
+/* Custom Utilities for Nike Style */
+.tracking-tight-custom {
+  letter-spacing: -0.02em;
+}
+
+.animate-in {
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: forwards;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.slide-in-from-right {
+  animation-name: slideInRight;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.fade-in {
+  animation-name: fadeIn;
+}
